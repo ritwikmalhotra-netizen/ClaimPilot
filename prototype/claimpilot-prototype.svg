@@ -1,0 +1,72 @@
+<svg width="1440" height="1200" viewBox="0 0 1440 1200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1440" height="1200" fill="#F7F4EC"/>
+  <rect x="0" y="0" width="1440" height="84" fill="#FBFAF7"/>
+  <rect x="0" y="83" width="1440" height="1" fill="#E4DED1"/>
+  <rect x="72" y="22" width="42" height="42" rx="8" fill="#D4F7F0" stroke="#BDEFE5"/>
+  <path d="M93 30l14 5v10c0 8-5 15-14 18-9-3-14-10-14-18V35l14-5z" stroke="#0F766E" stroke-width="3"/>
+  <path d="M86 45l5 5 10-12" stroke="#0F766E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="126" y="40" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="800" fill="#1F2420">ClaimPilot</text>
+  <text x="126" y="59" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#706A5F">Warranty claim agent</text>
+  <text x="945" y="51" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#6B665D">Dashboard</text>
+  <text x="1040" y="51" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#6B665D">New claim</text>
+  <text x="1142" y="51" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#6B665D">Pricing</text>
+  <text x="1220" y="51" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#6B665D">Settings</text>
+  <rect x="0" y="84" width="1440" height="380" fill="#17201D"/>
+  <rect x="0" y="264" width="1440" height="200" fill="#0A4D47" opacity="0.45"/>
+  <rect x="76" y="140" width="202" height="34" rx="17" fill="#FFFFFF" opacity="0.12" stroke="#FFFFFF" stroke-opacity="0.25"/>
+  <text x="98" y="162" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="800" fill="#F7F4EC">Warranty claims, handled like cases</text>
+  <text x="76" y="230" font-family="Inter, Arial, sans-serif" font-size="48" font-weight="900" fill="#FFFFFF">ClaimPilot prepares,</text>
+  <text x="76" y="286" font-family="Inter, Arial, sans-serif" font-size="48" font-weight="900" fill="#FFFFFF">tracks, and escalates</text>
+  <text x="76" y="342" font-family="Inter, Arial, sans-serif" font-size="48" font-weight="900" fill="#FFFFFF">warranty claims.</text>
+  <text x="78" y="384" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="500" fill="#DCD8CE">A public case-handling website for consumers chasing brands,</text>
+  <text x="78" y="410" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="500" fill="#DCD8CE">sellers, and service centers. No chatbot required.</text>
+  <rect x="78" y="430" width="202" height="50" rx="8" fill="#0F766E"/>
+  <text x="104" y="462" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="800" fill="#FFFFFF">Start a warranty claim</text>
+  <rect x="920" y="142" width="342" height="232" rx="8" fill="#FFFFFF" opacity="0.13" stroke="#FFFFFF" stroke-opacity="0.22"/>
+  <text x="948" y="180" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="900" fill="#FFFFFF">Claim case</text>
+  <rect x="948" y="204" width="170" height="12" rx="6" fill="#FFFFFF" opacity="0.45"/>
+  <rect x="948" y="230" width="250" height="12" rx="6" fill="#FFFFFF" opacity="0.22"/>
+  <rect x="948" y="260" width="278" height="72" rx="8" fill="#FFFFFF" opacity="0.11" stroke="#FFFFFF" stroke-opacity="0.18"/>
+  <rect x="1060" y="332" width="142" height="28" rx="14" fill="#FCD34D" opacity="0.28"/>
+  <text x="1084" y="351" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="800" fill="#FFFFFF">Ready to send</text>
+  <rect x="72" y="524" width="1296" height="230" rx="8" fill="#FFFFFF" stroke="#E4DED1"/>
+  <text x="100" y="570" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="900" fill="#0F766E">CASE DASHBOARD</text>
+  <text x="100" y="606" font-family="Inter, Arial, sans-serif" font-size="34" font-weight="900" fill="#1F2420">Warranty claims</text>
+  <rect x="1030" y="556" width="196" height="46" rx="8" fill="#0F766E"/>
+  <text x="1060" y="585" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="900" fill="#FFFFFF">+ Start a warranty claim</text>
+  <rect x="100" y="638" width="560" height="74" rx="8" fill="#F8F6F1" stroke="#E4DED1"/>
+  <rect x="122" y="662" width="104" height="26" rx="13" fill="#FEF3C7"/>
+  <text x="140" y="680" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="900" fill="#92400E">Ready to send</text>
+  <text x="244" y="672" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="900" fill="#1F2420">Google Pixel 8 display issue</text>
+  <text x="244" y="694" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#6B665D">Likely under warranty · Approve support email</text>
+  <rect x="690" y="638" width="286" height="74" rx="8" fill="#ECFDF5" stroke="#BDEFE5"/>
+  <text x="720" y="668" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="900" fill="#1F2420">1</text>
+  <text x="760" y="668" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="800" fill="#6B665D">Open claim</text>
+  <text x="760" y="692" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#6B665D">Free plan demo user</text>
+  <rect x="1008" y="638" width="292" height="74" rx="8" fill="#F8F6F1" stroke="#E4DED1"/>
+  <text x="1038" y="668" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="900" fill="#1F2420">Upcoming follow-ups</text>
+  <text x="1038" y="692" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#6B665D">Premium reminders appear here</text>
+  <rect x="72" y="794" width="1296" height="326" rx="8" fill="#FFFFFF" stroke="#E4DED1"/>
+  <text x="100" y="842" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="900" fill="#0F766E">CLAIM WORKSPACE</text>
+  <text x="100" y="878" font-family="Inter, Arial, sans-serif" font-size="34" font-weight="900" fill="#1F2420">Google Pixel 8</text>
+  <rect x="100" y="908" width="762" height="92" rx="8" fill="#ECFDF5" stroke="#BDEFE5"/>
+  <text x="130" y="940" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="900" fill="#1F2420">Next recommended action</text>
+  <text x="130" y="968" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#3F4E48">Approve the warranty claim email. Nothing is sent without user approval.</text>
+  <rect x="130" y="980" width="156" height="40" rx="8" fill="#0F766E"/>
+  <text x="158" y="1006" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="900" fill="#FFFFFF">Approve mock send</text>
+  <rect x="306" y="980" width="150" height="40" rx="8" fill="#FFFFFF" stroke="#D8D1C5"/>
+  <text x="338" y="1006" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="900" fill="#1F2420">Company replied</text>
+  <rect x="902" y="908" width="360" height="172" rx="8" fill="#F8F6F1" stroke="#E4DED1"/>
+  <text x="932" y="942" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="900" fill="#1F2420">Timeline</text>
+  <circle cx="944" cy="976" r="8" fill="#0F766E"/>
+  <rect x="964" y="970" width="212" height="12" rx="6" fill="#D8D1C5"/>
+  <circle cx="944" cy="1018" r="8" fill="#0F766E"/>
+  <rect x="964" y="1012" width="250" height="12" rx="6" fill="#D8D1C5"/>
+  <circle cx="944" cy="1060" r="8" fill="#F59E0B"/>
+  <rect x="964" y="1054" width="180" height="12" rx="6" fill="#D8D1C5"/>
+  <rect x="100" y="1032" width="366" height="56" rx="8" fill="#F8F6F1" stroke="#E4DED1"/>
+  <text x="124" y="1066" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="900" fill="#1F2420">Warranty estimate: likely under warranty</text>
+  <rect x="496" y="1032" width="366" height="56" rx="8" fill="#FEF3C7" stroke="#FCD34D"/>
+  <text x="520" y="1066" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="900" fill="#92400E">Missing: warranty card, service message</text>
+  <text x="72" y="1166" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#706A5F">Prototype preview: actual app is implemented as a Next.js case-handling website in the ClaimPilot folder.</text>
+</svg>

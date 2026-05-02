@@ -1,0 +1,179 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum PlanTier {
+  FREE
+  PREMIUM
+  PRO
+}
+
+enum ClaimStatus {
+  DRAFT
+  ANALYZING
+  READY_TO_SEND
+  SENT_TO_BRAND
+  WAITING_FOR_RESPONSE
+  FOLLOW_UP_DUE
+  ESCALATED
+  RESOLVED
+  CLOSED
+}
+
+enum AgentActionStatus {
+  SUGGESTED
+  APPROVED
+  MOCK_SENT
+  COMPLETED
+  CANCELLED
+}
+
+enum DraftType {
+  CUSTOMER_SUPPORT_EMAIL
+  WHATSAPP_MESSAGE
+  FOLLOW_UP_EMAIL
+  ESCALATION_EMAIL
+  WARRANTY_ANALYSIS
+  EXPORT_PACK
+}
+
+enum ClaimDocumentType {
+  INVOICE
+  WARRANTY_CARD
+  PRODUCT_PHOTO
+  SERVICE_MESSAGE
+  OTHER
+}
+
+model SubscriptionPlan {
+  id          String   @id @default(cuid())
+  tier        PlanTier @unique
+  name        String
+  priceLabel  String
+  claimLimit  Int?
+  description String
+  features    Json
+  users       User[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model User {
+  id                   String           @id @default(cuid())
+  name                 String
+  email                String           @unique
+  passwordHash         String?
+  emailVerified        DateTime?
+  image                String?
+  stripeCustomerId     String?          @unique
+  planId               String
+  plan                 SubscriptionPlan @relation(fields: [planId], references: [id])
+  notificationEmail    Boolean          @default(true)
+  notificationWhatsapp Boolean          @default(false)
+  authSessions         AuthSession[]
+  claims               Claim[]
+  createdAt            DateTime         @default(now())
+  updatedAt            DateTime         @updatedAt
+}
+
+model AuthSession {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tokenHash String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+}
+
+model Claim {
+  id                          String             @id @default(cuid())
+  userId                      String
+  user                        User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  productName                 String
+  brand                       String
+  category                    String
+  purchaseDate                DateTime
+  warrantyDurationMonths      Int?
+  invoiceNumber              String?
+  issueDescription            String
+  preferredResolution         String
+  sellerPlatform              String?
+  serviceCenterResponse       String?
+  status                      ClaimStatus        @default(DRAFT)
+  agentMode                   Boolean            @default(false)
+  warrantyEligibilityEstimate String?
+  missingDocuments            Json?
+  riskFlags                   Json?
+  nextRecommendedAction       String?
+  documents                   ClaimDocument[]
+  generatedDrafts             GeneratedDraft[]
+  agentActions                AgentAction[]
+  timelineEvents              TimelineEvent[]
+  followUpReminders           FollowUpReminder[]
+  createdAt                   DateTime           @default(now())
+  updatedAt                   DateTime           @updatedAt
+}
+
+model ClaimDocument {
+  id        String            @id @default(cuid())
+  claimId   String
+  claim     Claim             @relation(fields: [claimId], references: [id], onDelete: Cascade)
+  type      ClaimDocumentType
+  fileName  String
+  fileUrl   String
+  mimeType  String
+  size      Int
+  createdAt DateTime          @default(now())
+}
+
+model GeneratedDraft {
+  id        String      @id @default(cuid())
+  claimId   String
+  claim     Claim       @relation(fields: [claimId], references: [id], onDelete: Cascade)
+  type      DraftType
+  title     String
+  content   String
+  isPremium Boolean     @default(false)
+  createdAt DateTime    @default(now())
+}
+
+model AgentAction {
+  id          String            @id @default(cuid())
+  claimId     String
+  claim       Claim             @relation(fields: [claimId], references: [id], onDelete: Cascade)
+  type        String
+  title       String
+  description String
+  draftId     String?
+  status      AgentActionStatus @default(SUGGESTED)
+  dueAt       DateTime?
+  approvedAt  DateTime?
+  mockSentAt  DateTime?
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+}
+
+model TimelineEvent {
+  id          String   @id @default(cuid())
+  claimId     String
+  claim       Claim    @relation(fields: [claimId], references: [id], onDelete: Cascade)
+  title       String
+  description String
+  type        String
+  createdAt   DateTime @default(now())
+}
+
+model FollowUpReminder {
+  id          String   @id @default(cuid())
+  claimId     String
+  claim       Claim    @relation(fields: [claimId], references: [id], onDelete: Cascade)
+  title       String
+  dueAt       DateTime
+  completed   Boolean  @default(false)
+  createdAt   DateTime @default(now())
+}
