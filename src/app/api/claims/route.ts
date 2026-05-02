@@ -40,6 +40,7 @@ export async function POST(request: Request) {
   const parsed = newClaimSchema.safeParse({
     productName: raw.productName,
     brand: raw.brand,
+    brandSupportEmail: emptyToNull(raw.brandSupportEmail),
     category: raw.category,
     purchaseDate: raw.purchaseDate,
     warrantyDurationMonths: raw.warrantyDurationMonths,
@@ -75,6 +76,7 @@ export async function POST(request: Request) {
       userId: user.id,
       productName: parsed.data.productName,
       brand: parsed.data.brand,
+      brandSupportEmail: parsed.data.brandSupportEmail,
       category: parsed.data.category,
       purchaseDate: parsed.data.purchaseDate,
       warrantyDurationMonths: parsed.data.warrantyDurationMonths,
@@ -134,26 +136,37 @@ async function saveUploadedFiles(claimId: string, formData: FormData) {
       }
     });
 
-    const extraction = await extractionProvider.extractDocument({
-      claimId,
-      documentType: type,
-      fileName: storedFile.fileName,
-      fileUrl: storedFile.fileUrl,
-      mimeType: storedFile.mimeType,
-      bytes
-    });
-
-    await prisma.timelineEvent.create({
-      data: {
+    try {
+      const extraction = await extractionProvider.extractDocument({
         claimId,
-        title: `${typeLabel(type)} processed`,
-        description:
-          extraction.provider === "mock"
-            ? extraction.warnings[0] ?? "Mock OCR skipped for local development."
-            : `Document extraction completed with ${Math.round(extraction.confidence * 100)}% confidence.`,
-        type: "document"
-      }
-    });
+        documentType: type,
+        fileName: storedFile.fileName,
+        fileUrl: storedFile.fileUrl,
+        mimeType: storedFile.mimeType,
+        bytes
+      });
+
+      await prisma.timelineEvent.create({
+        data: {
+          claimId,
+          title: `${typeLabel(type)} processed`,
+          description:
+            extraction.provider === "mock"
+              ? extraction.warnings[0] ?? "Mock OCR skipped for local development."
+              : `Document extraction completed with ${Math.round(extraction.confidence * 100)}% confidence.`,
+          type: "document"
+        }
+      });
+    } catch (error) {
+      await prisma.timelineEvent.create({
+        data: {
+          claimId,
+          title: `${typeLabel(type)} uploaded`,
+          description: `The file was stored, but document extraction did not complete: ${error instanceof Error ? error.message : "Unknown error"}`,
+          type: "document"
+        }
+      });
+    }
   }
 }
 

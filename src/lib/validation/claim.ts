@@ -5,6 +5,8 @@ export const resolutionSchema = z.enum(["repair", "replacement", "refund", "serv
 export const newClaimSchema = z.object({
   productName: z.string().min(2, "Product name is required").max(120),
   brand: z.string().min(2, "Brand/company is required").max(120),
+  brandSupportEmail: z
+    .preprocess((value) => (value === "" ? null : value), z.string().email("Enter a valid support email").max(160).optional().nullable()),
   category: z.string().min(2, "Category is required").max(80),
   purchaseDate: z.coerce.date(),
   warrantyDurationMonths: z

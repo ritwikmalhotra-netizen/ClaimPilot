@@ -72,6 +72,7 @@ export function NewClaimForm() {
         <div className={step === 0 ? "grid gap-4 md:grid-cols-2" : "hidden"}>
             <Field label="Product name" name="productName" placeholder="iPhone 15, 7kg washing machine, office chair" issues={issues} required />
             <Field label="Brand / company" name="brand" placeholder="Apple, LG, Wakefit" issues={issues} required />
+            <Field label="Brand support email" name="brandSupportEmail" type="email" placeholder="support@brand.com" issues={issues} />
             <Field label="Product category" name="category" placeholder="Phone, appliance, furniture" issues={issues} required />
             <Field label="Purchase date" name="purchaseDate" type="date" issues={issues} required />
             <Field label="Warranty duration in months" name="warrantyDurationMonths" type="number" placeholder="12" issues={issues} />

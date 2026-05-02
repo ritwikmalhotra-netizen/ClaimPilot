@@ -144,6 +144,7 @@ export default async function ClaimDetailPage({ params }: ClaimDetailPageProps) 
             </CardHeader>
             <dl className="grid gap-3 text-sm">
               <Fact label="Category" value={claim.category} />
+              <Fact label="Brand email" value={claim.brandSupportEmail ?? process.env.CLAIMPILOT_DEFAULT_BRAND_EMAIL ?? "Not provided"} />
               <Fact label="Seller/platform" value={claim.sellerPlatform ?? "Not provided"} />
               <Fact label="Invoice/order" value={claim.invoiceNumber ?? "Not provided"} />
               <Fact label="Warranty duration" value={claim.warrantyDurationMonths ? `${claim.warrantyDurationMonths} months` : "Unknown"} />
@@ -155,7 +156,7 @@ export default async function ClaimDetailPage({ params }: ClaimDetailPageProps) 
             <CardHeader>
               <div>
                 <CardTitle>Uploaded files</CardTitle>
-                <CardDescription>Local mock storage for MVP evidence.</CardDescription>
+                <CardDescription>Evidence files stored through the configured storage provider.</CardDescription>
               </div>
             </CardHeader>
             <div className="space-y-3">
@@ -255,6 +256,7 @@ function buildExportPack(
     id: string;
     productName: string;
     brand: string;
+    brandSupportEmail: string | null;
     category: string;
     purchaseDate: Date;
     issueDescription: string;
@@ -272,6 +274,7 @@ function buildExportPack(
 ## Claim Summary
 - Claim ID: ${claim.id}
 - Product: ${claim.brand} ${claim.productName}
+- Brand support email: ${claim.brandSupportEmail ?? process.env.CLAIMPILOT_DEFAULT_BRAND_EMAIL ?? "Not provided"}
 - Category: ${claim.category}
 - Purchase date: ${formatDate(claim.purchaseDate)}
 - Preferred resolution: ${titleCase(claim.preferredResolution)}

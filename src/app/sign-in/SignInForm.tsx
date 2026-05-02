@@ -11,7 +11,7 @@ export function SignInForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [isPending, startTransition] = useTransition();
-  const [error, setError] = useState<string | null>(searchParams.get("error") ? "Google sign-in is not configured yet." : null);
+  const [error, setError] = useState<string | null>(googleErrorMessage(searchParams.get("error")));
 
   function submit(formData: FormData) {
     setError(null);
@@ -68,4 +68,17 @@ export function SignInForm() {
       </p>
     </Card>
   );
+}
+
+function googleErrorMessage(error: string | null) {
+  if (!error) return null;
+
+  const messages: Record<string, string> = {
+    "google-not-configured": "Google sign-in is not configured yet.",
+    "google-state-invalid": "Google sign-in expired. Please try again.",
+    "google-email-not-verified": "Google did not return a verified email for this account.",
+    "google-sign-in-failed": "Google sign-in failed. Please try again."
+  };
+
+  return messages[error] ?? "Google sign-in failed. Please try again.";
 }

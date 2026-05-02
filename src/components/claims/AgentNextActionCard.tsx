@@ -53,7 +53,7 @@ export function AgentNextActionCard({
       <div className="mt-4 grid gap-2 sm:grid-cols-2">
         <Button type="button" onClick={() => run(`/api/claims/${claimId}/approve`)} disabled={isPending}>
           <MailCheck className="size-4" />
-          Approve mock send
+          Approve prepared email
         </Button>
         <Button type="button" variant="secondary" onClick={() => run(`/api/claims/${claimId}/replied`)} disabled={isPending}>
           <MessageSquareReply className="size-4" />

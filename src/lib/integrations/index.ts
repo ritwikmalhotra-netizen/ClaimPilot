@@ -1,12 +1,13 @@
-export { getEmailProvider, MockEmailProvider, ProductionEmailProviderPlaceholder } from "./email/emailProvider";
+export { getEmailProvider, MockEmailProvider, ProductionEmailProviderPlaceholder, ResendEmailProvider } from "./email/emailProvider";
 export type { EmailProvider, EmailSendInput, EmailSendResult } from "./email/emailProvider";
 
-export { getFileStorageProvider, LocalFileStorageProvider, ObjectStorageProviderPlaceholder } from "./storage/fileStorageProvider";
+export { getFileStorageProvider, LocalFileStorageProvider, ObjectStorageProviderPlaceholder, S3FileStorageProvider } from "./storage/fileStorageProvider";
 export type { FileStorageProvider, FileUploadInput, StoredFile } from "./storage/fileStorageProvider";
 
 export {
   getDocumentExtractionProvider,
   MockDocumentExtractionProvider,
+  OpenAIDocumentExtractionProvider,
   ProductionDocumentExtractionProviderPlaceholder
 } from "./ocr/documentExtractionProvider";
 export type {
@@ -29,6 +30,7 @@ export type {
 } from "./payments/subscriptionProvider";
 
 export {
+  DatabaseNotificationProvider,
   getNotificationProvider,
   MockNotificationProvider,
   ProductionNotificationProviderPlaceholder

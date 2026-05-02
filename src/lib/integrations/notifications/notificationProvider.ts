@@ -29,6 +29,17 @@ export class MockNotificationProvider implements NotificationProvider {
   }
 }
 
+export class DatabaseNotificationProvider implements NotificationProvider {
+  async scheduleReminder(input: ReminderScheduleInput): Promise<ReminderScheduleResult> {
+    return {
+      provider: "database",
+      status: "scheduled",
+      externalReminderId: `db-reminder-${input.claimId}-${input.dueAt.getTime()}`,
+      detail: `Reminder stored in the database for cron processing at ${input.dueAt.toISOString()}.`
+    };
+  }
+}
+
 export class ProductionNotificationProviderPlaceholder implements NotificationProvider {
   async scheduleReminder(_input: ReminderScheduleInput): Promise<ReminderScheduleResult> {
     void _input;
@@ -44,8 +55,14 @@ export class ProductionNotificationProviderPlaceholder implements NotificationPr
 }
 
 export function getNotificationProvider(): NotificationProvider {
-  if ((process.env.CLAIMPILOT_NOTIFICATION_PROVIDER ?? "mock") === "mock") {
+  const provider = process.env.CLAIMPILOT_NOTIFICATION_PROVIDER ?? "mock";
+
+  if (provider === "mock") {
     return new MockNotificationProvider();
+  }
+
+  if (provider === "database" || provider === "cron") {
+    return new DatabaseNotificationProvider();
   }
 
   return new ProductionNotificationProviderPlaceholder();

@@ -8,6 +8,7 @@ type StripeEvent = {
   type: string;
   data?: {
     object?: {
+      id?: string;
       metadata?: {
         userId?: string;
         targetTier?: "FREE" | "PREMIUM" | "PRO";
@@ -45,6 +46,18 @@ export async function POST(request: NextRequest) {
           }
         });
       }
+    }
+  }
+
+  if (event.type === "customer.subscription.deleted") {
+    const userId = event.data?.object?.metadata?.userId;
+    const freePlan = await prisma.subscriptionPlan.findUnique({ where: { tier: "FREE" } });
+
+    if (userId && freePlan) {
+      await prisma.user.update({
+        where: { id: userId },
+        data: { planId: freePlan.id }
+      });
     }
   }
 

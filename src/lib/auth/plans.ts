@@ -7,7 +7,7 @@ export async function getFreePlanId() {
     create: {
       tier: "FREE",
       name: "Free",
-      priceLabel: "₹0",
+      priceLabel: "Rs 0",
       claimLimit: 2,
       description: "Basic warranty explanation and one support draft.",
       features: ["2 claims", "Warranty analysis", "Customer support draft"]

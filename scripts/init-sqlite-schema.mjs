@@ -41,6 +41,7 @@ const statements = [
     "userId" TEXT NOT NULL,
     "productName" TEXT NOT NULL,
     "brand" TEXT NOT NULL,
+    "brandSupportEmail" TEXT,
     "category" TEXT NOT NULL,
     "purchaseDate" DATETIME NOT NULL,
     "warrantyDurationMonths" INTEGER,
@@ -122,7 +123,8 @@ const optionalAlterStatements = [
   `ALTER TABLE "User" ADD COLUMN "passwordHash" TEXT`,
   `ALTER TABLE "User" ADD COLUMN "emailVerified" DATETIME`,
   `ALTER TABLE "User" ADD COLUMN "image" TEXT`,
-  `ALTER TABLE "User" ADD COLUMN "stripeCustomerId" TEXT`
+  `ALTER TABLE "User" ADD COLUMN "stripeCustomerId" TEXT`,
+  `ALTER TABLE "Claim" ADD COLUMN "brandSupportEmail" TEXT`
 ];
 
 const postAlterStatements = [

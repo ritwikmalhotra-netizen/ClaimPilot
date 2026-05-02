@@ -96,6 +96,7 @@ model Claim {
   user                        User               @relation(fields: [userId], references: [id], onDelete: Cascade)
   productName                 String
   brand                       String
+  brandSupportEmail           String?
   category                    String
   purchaseDate                DateTime
   warrantyDurationMonths      Int?

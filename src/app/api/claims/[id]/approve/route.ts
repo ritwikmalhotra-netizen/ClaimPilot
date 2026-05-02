@@ -35,9 +35,18 @@ export async function POST(_request: Request, context: RouteContext) {
         where: { id: action.draftId }
       })
     : null;
+  const recipient = action.claim.brandSupportEmail ?? process.env.CLAIMPILOT_DEFAULT_BRAND_EMAIL;
+
+  if (!recipient && (process.env.CLAIMPILOT_EMAIL_PROVIDER ?? "mock") !== "mock") {
+    return NextResponse.json(
+      { error: "Add a brand support email to this claim or set CLAIMPILOT_DEFAULT_BRAND_EMAIL before sending." },
+      { status: 400 }
+    );
+  }
+
   const emailProvider = getEmailProvider();
   const emailResult = await emailProvider.sendEmail({
-    to: process.env.CLAIMPILOT_DEFAULT_BRAND_EMAIL,
+    to: recipient,
     from: process.env.CLAIMPILOT_EMAIL_FROM,
     subject: draft ? parseSubject(draft.content, action.title) : action.title,
     text: draft?.content ?? action.description,
