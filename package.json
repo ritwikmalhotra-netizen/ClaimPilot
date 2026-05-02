@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "postinstall": "prisma generate",
+    "postinstall": "node scripts/prisma-generate-for-env.mjs",
     "build": "prisma generate && next build",
     "build:prod": "prisma generate --schema prisma/schema.postgres.prisma && next build",
     "start": "node scripts/start-next.mjs",
